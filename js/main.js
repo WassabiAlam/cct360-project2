@@ -420,3 +420,71 @@ function initializeReadMore() {
 }
 
 initializeReadMore();
+
+// Initializes the manually controlled featured hero.
+function initializeHero() {
+
+    const image = document.getElementById("hero-image");
+
+    if (!image) {
+        return;
+    }
+
+    const featuredItems = collections.slice(0, 3);
+
+    const previous = document.getElementById("hero-previous");
+
+    const next = document.getElementById("hero-next");
+
+    const dots = document.querySelectorAll(".hero-dot");
+
+    let currentSlide = 0;
+
+    // Displays the selected featured photograph.
+    function showSlide(index) {
+
+        currentSlide =
+            (index + featuredItems.length) %
+            featuredItems.length;
+
+        const item = featuredItems[currentSlide];
+
+        image.src = item.image;
+
+        image.alt = item.alt;
+
+        dots.forEach(function (dot, dotIndex) {
+
+            const selected = dotIndex === currentSlide;
+
+            dot.classList.toggle("active", selected);
+
+            dot.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+        });
+    }
+
+    previous.addEventListener("click", function () {
+
+        showSlide(currentSlide - 1);
+    });
+
+    next.addEventListener("click", function () {
+
+        showSlide(currentSlide + 1);
+    });
+
+    dots.forEach(function (dot) {
+
+        dot.addEventListener("click", function () {
+
+            showSlide(Number(dot.dataset.slide));
+        });
+    });
+
+    showSlide(0);
+}
+
+initializeHero();

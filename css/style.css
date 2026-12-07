@@ -703,3 +703,98 @@ html[data-bs-theme="dark"] .save-button.is-saved {
 html[data-bs-theme="dark"] .save-button.is-saved:hover {
     background: #1a5031;
 }
+
+/* Featured hero controls */
+
+.hero-controls {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hero-dot {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 7px solid transparent;
+    background: #a3a3a3;
+    background-clip: padding-box;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.hero-dot.active {
+    background-color: var(--color-primary);
+}
+
+/* Final responsive layout */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-section {
+    width: calc(100% - 2rem);
+}
+
+.gallery-section,
+.detail-page,
+.contact-page {
+    max-width: 1440px;
+}
+
+.contact-wrapper {
+    width: 100%;
+}
+
+button,
+a,
+input,
+textarea,
+select,
+summary {
+    touch-action: manipulation;
+}
+
+@media (max-width: 390px) {
+
+    .site-navbar {
+        flex-wrap: wrap;
+    }
+
+    .card-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
