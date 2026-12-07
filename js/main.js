@@ -354,3 +354,69 @@ function initializeSavedButtons() {
 }
 
 initializeSavedButtons();
+
+// Updates the contact message character count.
+function initializeCharacterCounter() {
+
+    const message = document.getElementById("message");
+
+    const counter = document.getElementById("character-count");
+
+    if (!message || !counter) {
+        return;
+    }
+
+    // Calculates and displays the current message length.
+    function updateCounter() {
+
+        const currentLength = message.value.length;
+
+        const maximumLength = message.maxLength;
+
+        counter.textContent =
+            currentLength + " / " + maximumLength + " characters";
+
+        counter.classList.toggle(
+            "limit-reached",
+            currentLength >= maximumLength
+        );
+    }
+
+    message.addEventListener("input", updateCounter);
+
+    updateCounter();
+}
+
+initializeCharacterCounter();
+
+// Expands or collapses the additional collection description.
+function initializeReadMore() {
+
+    const button = document.getElementById("read-more");
+
+    const extraDescription = document.getElementById(
+        "extra-description"
+    );
+
+    if (!button || !extraDescription) {
+        return;
+    }
+
+    button.addEventListener("click", function () {
+
+        const expanded =
+            button.getAttribute("aria-expanded") === "true";
+
+        extraDescription.hidden = expanded;
+
+        button.setAttribute(
+            "aria-expanded",
+            String(!expanded)
+        );
+
+        button.textContent =
+            expanded ? "Read more" : "Show less";
+    });
+}
+
+initializeReadMore();
