@@ -344,3 +344,107 @@ button, input, select, textarea {
         font-size: 1.5rem;
     }
 }
+
+/* Concert gallery cards */
+
+.concert-card {
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+}
+
+.concert-card:hover {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.concert-card .card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.concert-card .card-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+}
+
+.card-category {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.card-description {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.card-actions a,
+.card-actions button {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.5rem;
+    text-decoration: none;
+}
+
+/* Mobile horizontal cards */
+
+@media (max-width: 575px) {
+
+    .concert-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .card-image {
+        width: 37%;
+        aspect-ratio: auto;
+        object-fit: cover;
+    }
+
+    .concert-card .card-body {
+        min-width: 0;
+        padding: 0.75rem;
+    }
+
+    .concert-card .card-title {
+        font-size: 0.95rem;
+    }
+
+    .card-description {
+        font-size: 0.78rem;
+    }
+
+    .card-actions {
+        gap: 0.35rem;
+    }
+
+    .card-actions button,
+    .card-actions a {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+    }
+}
