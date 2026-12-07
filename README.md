@@ -54,8 +54,8 @@ The contact form is a client-side demonstration. It validates user input but doe
 
 ## Project Links
 
-- GitHub Repository: [Insert repository URL]
-- Live Website: [Insert GitHub Pages URL]
+- GitHub Repository: https://github.com/WassabiAlam/cct360-project2.git
+- Live Website: https://wassabialam.github.io/cct360-project2/
 - Figma Design: https://www.figma.com/design/VsDWfev9jORXxKi1JJpwH5/CCT360-Project-2?node-id=0-1&t=HWHRLLlck9FKy40B-1
 
 ## Author
