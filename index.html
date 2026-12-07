@@ -25,13 +25,98 @@
 
 <body>
 
-    <header></header>
+<header class="site-header">
+    <nav class="navbar site-navbar" aria-label="Main navigation">
+
+        <a class="site-brand" href="index.html">
+            WASI / <span>LIVE</span>
+        </a>
+
+        <!-- Desktop navigation -->
+        <div class="desktop-nav">
+            <a class="nav-link" href="index.html">Gallery</a>
+            <a class="nav-link" href="detail.html">Details</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Navigation controls -->
+        <div class="nav-actions">
+
+            <button id="theme-toggle"
+                    class="btn-outline theme-secondary"
+                    type="button"
+                    aria-pressed="false">
+                Dark mode
+            </button>
+
+            <span class="saved-badge" role="status">
+                Saved: <span id="saved-count">0</span>
+            </span>
+
+            <!-- Mobile hamburger menu -->
+            <button class="mobile-menu btn-outline theme-secondary"
+                    type="button"
+                    data-bs-toggle="drawer"
+                    data-bs-target="#mobile-drawer"
+                    aria-controls="mobile-drawer"
+                    aria-label="Open navigation">
+                ☰
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- Mobile navigation drawer -->
+    <dialog class="drawer drawer-end"
+            id="mobile-drawer"
+            aria-labelledby="drawer-title">
+
+        <div class="drawer-header">
+            <h2 id="drawer-title" class="drawer-title">Menu</h2>
+
+            <button class="btn-close"
+                    type="button"
+                    data-bs-dismiss="drawer"
+                    aria-label="Close navigation">
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <nav class="drawer-links" aria-label="Mobile navigation">
+                <a href="index.html">Gallery</a>
+                <a href="detail.html">Details</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+
+    </dialog>
+</header>
 
     <main>
         <h1>WASI / LIVE</h1>
     </main>
 
-    <footer></footer>
+<footer class="site-footer">
+
+    <div class="footer-brand">
+        <a class="site-brand" href="index.html">
+            WASI / <span>LIVE</span>
+        </a>
+
+        <p>Concert Photography Portfolio</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Gallery</a>
+        <a href="detail.html">Details</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <p class="copyright">
+        &copy; 2026 Wasi Alam
+    </p>
+
+</footer>
 
 </body>
 </html>

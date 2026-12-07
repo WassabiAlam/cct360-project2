@@ -96,3 +96,168 @@ button, input, select, textarea {
     padding-left: var(--space-sm);
     margin-bottom: var(--space-md);
 }
+
+/* Navigation */
+
+.site-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.site-navbar {
+    max-width: 1440px;
+    margin: auto;
+    padding: 1rem 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-brand span {
+    color: var(--color-primary);
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 0.25rem 0;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.saved-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.drawer {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.drawer-links a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.drawer-links a.active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Custom Flexbox footer */
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2rem 5%;
+    background: var(--color-footer);
+    color: #ffffff;
+    margin-top: 3rem;
+}
+
+.site-footer .site-brand {
+    color: #ffffff;
+}
+
+.site-footer .site-brand span {
+    color: #ff7c85;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: inline-block;
+    }
+
+    .site-brand {
+        font-size: 1rem;
+    }
+
+    .site-navbar {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .nav-actions {
+        gap: 0.5rem;
+    }
+
+    #theme-toggle {
+        font-size: 0.7rem;
+        padding: 0.4rem;
+    }
+
+    .saved-badge {
+        font-size: 0.75rem;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
