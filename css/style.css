@@ -642,3 +642,41 @@ button, input, select, textarea {
         padding-top: 1.5rem;
     }
 }
+
+/* Dark mode design tokens */
+
+html[data-bs-theme="dark"] {
+    --color-primary: #ff7c85;
+    --color-primary-hover: #ff9da4;
+
+    --color-background: #121212;
+    --color-surface: #202020;
+    --color-text: #f5f5f5;
+    --color-muted: #bcbcbc;
+    --color-border: #454545;
+    --color-placeholder: #303030;
+    --color-footer: #090909;
+
+    --bs-primary: #ff7c85;
+    --bs-primary-rgb: 255, 124, 133;
+
+    color-scheme: dark;
+}
+
+html[data-bs-theme="dark"] .btn-solid.theme-primary {
+    background: #8b0d17;
+    color: #ffffff;
+    border-color: #d75d65;
+}
+
+html[data-bs-theme="dark"] .btn-solid.theme-primary:hover {
+    background: #680810;
+}
+
+html[data-bs-theme="dark"] .hero-section {
+    color: #f5f5f5;
+}
+
+html[data-bs-theme="dark"] .eyebrow {
+    color: #ff7c85;
+}

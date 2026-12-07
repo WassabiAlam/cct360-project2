@@ -187,3 +187,59 @@ function initializeContactForm() {
 }
 
 initializeContactForm();
+
+// Updates the page theme and dark mode button.
+function applyTheme(theme) {
+
+    document.documentElement.setAttribute(
+        "data-bs-theme",
+        theme
+    );
+
+    const button = document.getElementById("theme-toggle");
+
+    const darkMode = theme === "dark";
+
+    if (button) {
+
+        button.textContent =
+            darkMode ? "Light mode" : "Dark mode";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(darkMode)
+        );
+    }
+}
+
+// Initializes the dark mode button and saved preference.
+function initializeTheme() {
+
+    const button = document.getElementById("theme-toggle");
+
+    const savedTheme =
+        localStorage.getItem("wasi-theme");
+
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    if (!button) {
+        return;
+    }
+
+    button.addEventListener("click", function () {
+
+        const currentTheme =
+            document.documentElement.getAttribute(
+                "data-bs-theme"
+            );
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(newTheme);
+
+        localStorage.setItem("wasi-theme", newTheme);
+    });
+}
+
+initializeTheme();
