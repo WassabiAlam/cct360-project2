@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WASI / LIVE | Concert Photography</title>
+    <title>Collection Details | WASI / LIVE</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -92,9 +92,207 @@
     </dialog>
 </header>
 
-    <main>
-        <h1>WASI / LIVE</h1>
-    </main>
+<main class="container detail-page">
+
+    <a href="index.html#gallery" class="back-link">
+        ← Back to Gallery
+    </a>
+
+    <section class="section-heading">
+
+        <p class="eyebrow" id="detail-category">
+            Concert Photography
+        </p>
+
+        <h1 id="detail-title">Collection Details</h1>
+
+        <p class="lead" id="detail-description">
+            Explore this photography collection.
+        </p>
+
+    </section>
+
+    <div class="row g-4">
+
+        <!-- Main content -->
+        <div class="col-12 md:col-8">
+
+            <img id="detail-image"
+                 class="detail-image"
+                 src="images/placeholder.svg"
+                 alt="Concert photography placeholder">
+
+            <section class="detail-section">
+
+                <h2>Overview</h2>
+
+                <p id="detail-overview"></p>
+
+                <div id="extra-description" hidden>
+
+                    <p>
+                        Concert photography combines technical
+                        camera skills with creative storytelling.
+                        Lighting, movement, composition, and timing
+                        all contribute to capturing the atmosphere
+                        of live performances.
+                    </p>
+
+                </div>
+
+                <button id="read-more"
+                        class="btn-outline theme-secondary"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="extra-description">
+                    Read more
+                </button>
+
+            </section>
+
+            <section class="detail-section">
+
+                <h2>Photography Highlights</h2>
+
+                <ul>
+                    <li>Live performance and stage presence</li>
+                    <li>Creative lighting and composition</li>
+                    <li>Audience energy and atmosphere</li>
+                    <li>Visual storytelling through photography</li>
+                </ul>
+
+            </section>
+
+            <!-- Bootstrap 6 FAQ accordion -->
+            <section class="detail-section">
+
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item" name="faq">
+
+                        <summary class="accordion-header">
+                            What does this collection include?
+                        </summary>
+
+                        <div class="accordion-body">
+                            Concert photography, performance
+                            highlights, or information about
+                            an upcoming photography project.
+                        </div>
+
+                    </details>
+
+                    <details class="accordion-item" name="faq">
+
+                        <summary class="accordion-header">
+                            Can I save this collection?
+                        </summary>
+
+                        <div class="accordion-body">
+                            Yes. Use the Save button to add this
+                            collection to your saved items.
+                        </div>
+
+                    </details>
+
+                    <details class="accordion-item" name="faq">
+
+                        <summary class="accordion-header">
+                            How can I book a photographer?
+                        </summary>
+
+                        <div class="accordion-body">
+                            Visit the
+                            <a href="contact.html">contact page</a>
+                            to prepare a photography inquiry.
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="col-12 md:col-4">
+
+            <section class="detail-sidebar">
+
+                <h2>Collection Information</h2>
+
+                <dl class="metadata-list">
+
+                    <dt>Artist</dt>
+                    <dd id="detail-artist"></dd>
+
+                    <dt>Location</dt>
+                    <dd id="detail-location"></dd>
+
+                    <dt>Category</dt>
+                    <dd id="detail-type"></dd>
+
+                    <dt>Status</dt>
+                    <dd id="detail-status"></dd>
+
+                    <dt>Date</dt>
+                    <dd id="detail-date"></dd>
+
+                </dl>
+
+                <button id="detail-save"
+                        class="btn-solid theme-primary save-button"
+                        type="button"
+                        aria-pressed="false">
+                    Save Collection
+                </button>
+
+                <a class="btn-outline theme-secondary"
+                   href="contact.html">
+                    Contact Photographer
+                </a>
+
+            </section>
+
+            <!-- Custom CSS Grid block -->
+            <section class="detail-sidebar">
+
+                <h2>Portfolio Highlights</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-box">
+                        <strong>3</strong>
+                        <span>Past Shows</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>2</strong>
+                        <span>Upcoming</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>8</strong>
+                        <span>Collections</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>Live</strong>
+                        <span>Photography</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
 
 <footer class="site-footer">
 

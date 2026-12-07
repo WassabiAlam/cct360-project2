@@ -81,3 +81,61 @@ function renderGallery() {
 }
 
 renderGallery();
+
+// Loads the collection selected through the page URL.
+function renderDetail() {
+
+    const title = document.getElementById("detail-title");
+
+    if (!title) {
+        return;
+    }
+
+    const parameters = new URLSearchParams(window.location.search);
+
+    const selectedId = parameters.get("id");
+
+    const item = collections.find(function (collection) {
+        return collection.id === selectedId;
+    }) || collections[0];
+
+    document.title = item.title + " | WASI / LIVE";
+
+    title.textContent = item.title;
+
+    document.getElementById("detail-category").textContent =
+        item.category;
+
+    document.getElementById("detail-description").textContent =
+        item.description;
+
+    document.getElementById("detail-overview").textContent =
+        item.overview;
+
+    document.getElementById("detail-artist").textContent =
+        item.artist;
+
+    document.getElementById("detail-location").textContent =
+        item.location;
+
+    document.getElementById("detail-type").textContent =
+        item.category;
+
+    document.getElementById("detail-status").textContent =
+        item.status;
+
+    document.getElementById("detail-date").textContent =
+        item.date || "Not specified";
+
+    const image = document.getElementById("detail-image");
+
+    image.src = item.image;
+    image.alt = item.alt;
+
+    const saveButton = document.getElementById("detail-save");
+
+    saveButton.dataset.id = item.id;
+    saveButton.setAttribute("aria-label", "Save " + item.title);
+}
+
+renderDetail();
