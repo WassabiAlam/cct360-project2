@@ -139,3 +139,51 @@ function renderDetail() {
 }
 
 renderDetail();
+
+// Validates the demonstration form and opens a confirmation.
+function initializeContactForm() {
+
+    const form = document.getElementById("contact-form");
+
+    const dialog = document.getElementById(
+        "confirmation-dialog"
+    );
+
+    if (!form || !dialog) {
+        return;
+    }
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        dialog.showModal();
+
+        form.reset();
+
+        const message = document.getElementById("message");
+
+        message.dispatchEvent(new Event("input"));
+    });
+
+    const closeButtons = dialog.querySelectorAll(
+        '[data-bs-dismiss="dialog"]'
+    );
+
+    closeButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            if (dialog.open) {
+                dialog.close();
+            }
+        });
+    });
+}
+
+initializeContactForm();

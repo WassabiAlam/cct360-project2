@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WASI / LIVE | Concert Photography</title>
+    <title>Contact | WASI / LIVE</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -92,9 +92,207 @@
     </dialog>
 </header>
 
-    <main>
-        <h1>WASI / LIVE</h1>
-    </main>
+    <main class="container contact-page">
+
+    <div class="contact-wrapper">
+
+        <section class="section-heading">
+
+            <p class="eyebrow">GET IN TOUCH</p>
+
+            <h1>CONTACT</h1>
+
+            <p>
+                Interested in working together?
+                Get in touch for concert photography,
+                media coverage, and creative collaborations.
+            </p>
+
+        </section>
+
+        <form id="contact-form" class="contact-form">
+
+            <div class="row g-3">
+
+                <div class="col-12 md:col-6">
+                    <label for="first-name" class="form-label">
+                        First Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="first-name"
+                           name="firstName"
+                           autocomplete="given-name"
+                           required>
+                </div>
+
+                <div class="col-12 md:col-6">
+                    <label for="last-name" class="form-label">
+                        Last Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="last-name"
+                           name="lastName"
+                           autocomplete="family-name"
+                           required>
+                </div>
+
+                <div class="col-12">
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           id="email"
+                           name="email"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="col-12">
+
+                    <label for="topic" class="form-label">
+                        Inquiry Topic
+                    </label>
+
+                    <select id="topic"
+                            name="topic"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select a topic</option>
+
+                        <option value="booking">
+                            Concert Photography Booking
+                        </option>
+
+                        <option value="media">
+                            Media Coverage
+                        </option>
+
+                        <option value="collaboration">
+                            Creative Collaboration
+                        </option>
+
+                        <option value="licensing">
+                            Photo Licensing
+                        </option>
+
+                        <option value="general">
+                            General Inquiry
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-12">
+
+                    <label for="message" class="form-label">
+                        Message
+                    </label>
+
+                    <textarea id="message"
+                              name="message"
+                              class="form-control"
+                              rows="6"
+                              maxlength="500"
+                              aria-describedby="character-count"
+                              placeholder="Tell me about your project..."
+                              required></textarea>
+
+                    <p id="character-count"
+                       class="character-counter">
+                        0 / 500 characters
+                    </p>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="consent-wrapper">
+
+                        <input type="checkbox"
+                               class="check"
+                               id="consent"
+                               name="consent"
+                               required>
+
+                        <label for="consent">
+                            I consent to using the information
+                            provided for this photography inquiry.
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+
+                    <p class="form-note">
+                        This is a demonstration form.
+                        No information is transmitted to a server.
+                    </p>
+
+                    <button type="submit"
+                            class="btn-solid theme-primary">
+                        Send Inquiry
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Submission confirmation dialog -->
+    <dialog class="dialog"
+            id="confirmation-dialog"
+            aria-labelledby="confirmation-title">
+
+        <div class="dialog-header">
+
+            <h2 class="dialog-title" id="confirmation-title">
+                Thank you!
+            </h2>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="dialog"
+                    aria-label="Close confirmation">
+            </button>
+
+        </div>
+
+        <div class="dialog-body">
+
+            <p>
+                Your inquiry passed the form validation.
+                This demonstration does not send emails
+                or store submitted information.
+            </p>
+
+        </div>
+
+        <div class="dialog-footer">
+
+            <button type="button"
+                    class="btn-solid theme-primary"
+                    data-bs-dismiss="dialog">
+                Close
+            </button>
+
+        </div>
+
+    </dialog>
+
+</main>
 
 <footer class="site-footer">
 
