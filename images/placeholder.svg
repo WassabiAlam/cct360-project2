@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800"
+     height="500"
+     viewBox="0 0 800 500">
+
+    <rect width="800"
+          height="500"
+          fill="#dedede"/>
+
+    <g fill="none"
+       stroke="#777777"
+       stroke-width="8"
+       stroke-linejoin="round">
+
+        <rect x="340"
+              y="160"
+              width="120"
+              height="95"
+              rx="8"/>
+
+        <circle cx="430"
+                cy="185"
+                r="10"/>
+
+        <path d="M340 235 L375 200 L405 230 L430 205 L460 235"/>
+
+    </g>
+
+    <text x="400"
+          y="305"
+          font-family="Arial, sans-serif"
+          font-size="22"
+          text-anchor="middle"
+          fill="#555555">
+        Image Placeholder
+    </text>
+
+</svg>
