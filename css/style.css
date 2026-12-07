@@ -680,3 +680,26 @@ html[data-bs-theme="dark"] .hero-section {
 html[data-bs-theme="dark"] .eyebrow {
     color: #ff7c85;
 }
+
+/* Saved collection state */
+
+.save-button.is-saved {
+    background: #246c42;
+    border-color: #246c42;
+    color: #ffffff;
+}
+
+.save-button.is-saved:hover {
+    background: #1a5031;
+    border-color: #1a5031;
+}
+
+html[data-bs-theme="dark"] .save-button.is-saved {
+    background: #246c42;
+    border-color: #65a77d;
+    color: #ffffff;
+}
+
+html[data-bs-theme="dark"] .save-button.is-saved:hover {
+    background: #1a5031;
+}

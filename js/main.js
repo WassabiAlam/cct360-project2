@@ -243,3 +243,114 @@ function initializeTheme() {
 }
 
 initializeTheme();
+
+// Retrieves previously saved collection IDs.
+function loadSavedItems() {
+
+    try {
+
+        const storedItems = JSON.parse(
+            localStorage.getItem("wasi-saved") || "[]"
+        );
+
+        if (Array.isArray(storedItems)) {
+
+            return storedItems.filter(function (id) {
+
+                return collections.some(function (item) {
+                    return item.id === id;
+                });
+            });
+        }
+
+        return [];
+
+    } catch {
+
+        return [];
+    }
+}
+
+const savedItems = new Set(loadSavedItems());
+
+
+// Updates the saved counter and all Save buttons.
+function updateSavedInterface() {
+
+    const counter = document.getElementById("saved-count");
+
+    if (counter) {
+        counter.textContent = savedItems.size;
+    }
+
+    const buttons = document.querySelectorAll(".save-button");
+
+    buttons.forEach(function (button) {
+
+        const id = button.dataset.id;
+
+        const isSaved = savedItems.has(id);
+
+        const item = collections.find(function (collection) {
+            return collection.id === id;
+        });
+
+        button.textContent = isSaved ? "Saved ✓" : "Save";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isSaved)
+        );
+
+        if (item) {
+
+            button.setAttribute(
+                "aria-label",
+                (isSaved ? "Unsave " : "Save ") + item.title
+            );
+        }
+
+        button.classList.toggle("is-saved", isSaved);
+    });
+}
+
+
+// Toggles the saved state of a selected collection.
+function toggleSavedItem(id) {
+
+    if (savedItems.has(id)) {
+
+        savedItems.delete(id);
+
+    } else {
+
+        savedItems.add(id);
+    }
+
+    localStorage.setItem(
+        "wasi-saved",
+        JSON.stringify([...savedItems])
+    );
+
+    updateSavedInterface();
+}
+
+
+// Adds click events to the Save buttons.
+function initializeSavedButtons() {
+
+    const buttons = document.querySelectorAll(".save-button");
+
+    buttons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            toggleSavedItem(button.dataset.id);
+
+        });
+    });
+
+    updateSavedInterface();
+}
+
+initializeSavedButtons();
